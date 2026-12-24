@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ef5a3c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>My 2027</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1e1a21);--ink:light-dark(#4a3438,#f6ecee);--mute:light-dark(#9a8588,#b7a6aa);--line:light-dark(#f3dfe3,#3a3038);--coral:light-dark(#ff6f91,#ff86a3);--head:light-dark(#ffe5e5,#4a2a35);--sun:#ffd25e;--soft:light-dark(#fff0f3,#271f27);--mint:light-dark(#d8f3e8,#1c2d29);--card:light-dark(#fff,#2a2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","PingFang HK","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--head);color:var(--ink);border-radius:0 0 36px 36px}
+.pic{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mascot{width:clamp(120px,28vw,190px);height:auto}
+img.mascot{aspect-ratio:1;object-fit:contain}
+.picbtns{display:flex;gap:6px}
+.mini{min-height:36px;padding:0 12px;border-radius:18px;border:0;background:var(--card);font-size:14px;font-weight:700;box-shadow:0 2px 0 var(--line)}
+.hero{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){.mascot{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+.say{display:inline-block;background:var(--card);border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+header.band{padding-top:max(24px,calc(env(safe-area-inset-top,0px) + 16px))}
+footer.band{padding-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px))}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--coral);background:var(--bg);color:var(--coral);font-weight:700}
+.btn.solid{background:var(--coral);color:#fff}
+#bmsg{margin-top:6px}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0;font-weight:900}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0;font-weight:900}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.sub{margin-top:10px;max-width:60ch;opacity:.95}
+.stats{display:flex;gap:16px 32px;flex-wrap:wrap}
+.stats b{display:block;font-size:clamp(28px,5vw,42px);line-height:1;font-weight:900}
+.stats span{font-size:14px;opacity:.92}
+#sync{font-size:13px;margin-top:16px;opacity:.92}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.weekbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.weekbar h2{flex:1 1 12em}
+.nav{min-width:44px;height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+#grid{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,11em) repeat(7,minmax(0,1fr));gap:6px;align-items:center}
+.lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-right:6px}
+.lab small{color:var(--mute);font-size:14px;white-space:nowrap}
+.lab small.ok{color:var(--coral);font-weight:700}
+.d{text-align:center;font-size:13px;color:var(--mute);line-height:1.25}
+.d.today{color:var(--coral);font-weight:700}
+.c{height:44px;border-radius:16px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center}
+.c.today{border-color:var(--coral)}
+.c[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.c[aria-pressed=true]::after{content:"♥";color:#fff;font-size:18px}
+@media(max-width:600px){.row{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}.lab{grid-column:1/-1;padding:10px 0 0}.row.hd .lab{display:none}}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:var(--coral);border-radius:7px}
+label.t{display:block;font-weight:700;margin:14px 0 6px}
+textarea{width:100%;min-height:92px;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px;resize:vertical}
+.hint{color:var(--mute);font-size:14px;margin-top:4px}
+.soft{background:var(--soft)}
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 24px;margin-top:18px}
+.g{display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.g input{width:24px;height:24px;accent-color:var(--coral);flex:none}
+.goals .g{background:var(--card);border:0;border-radius:18px;padding:6px 14px}
+.g .m{flex:none;width:3.2em;font-weight:900;color:var(--coral)}
+.g .a{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.g.done .n{text-decoration:line-through;color:var(--mute)}
+.money{background:var(--mint);color:var(--ink)}
+.money .hint{color:var(--mute)}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 36px;margin:20px 0 28px}
+.totals b{display:block;font-size:clamp(28px,4.5vw,40px);line-height:1.05;font-weight:900}
+.money .meter{background:var(--card)}
+.money .meter i{background:var(--sun)}
+.money .meter{position:relative;height:14px}
+@media(min-width:760px){.wide{grid-column:span 2}}
+.mk{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--coral);border-radius:2px}
+.mrow{display:grid;grid-template-columns:3.2em repeat(2,minmax(0,1fr));gap:8px;align-items:center;padding:4px 0}
+.mrow.hd{font-size:13px;color:var(--mute)}
+.mrow input,.inline input{width:100%;height:44px;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:0 10px}
+.mrow.now span{color:var(--coral);font-weight:700}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.inline input{width:9em}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin-top:18px}
+.rules div{background:var(--soft);border-radius:22px;padding:16px 18px}
+footer{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div class="hero">
+        <div class="pic"><img class="mascot" id="picImg" alt="我嘅角色" hidden><svg class="mascot" id="picSvg" viewBox="0 0 220 200" role="img" aria-label="櫻花麻糬糰糰揸住咪高峰唱歌">
+          <ellipse cx="104" cy="186" rx="62" ry="8" fill="#4a3438" opacity=".12"/>
+          <ellipse cx="104" cy="122" rx="78" ry="58" fill="#ffd0dc" stroke="#5a3f44" stroke-width="4"/>
+          <path d="M70 74 q30 -44 78 -26 q-18 34 -78 26z" fill="#9bd18b" stroke="#5a3f44" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M80 70 q28 -12 56 -18" fill="none" stroke="#5a3f44" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+          <path d="M46 104 q16 -24 44 -30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+          <ellipse cx="80" cy="112" rx="7" ry="9" fill="#3b2a2e"/><circle cx="82.5" cy="108.5" r="2.6" fill="#fff"/>
+          <ellipse cx="128" cy="112" rx="7" ry="9" fill="#3b2a2e"/><circle cx="130.5" cy="108.5" r="2.6" fill="#fff"/>
+          <ellipse cx="64" cy="132" rx="12" ry="7" fill="#ff8fab" opacity=".9"/>
+          <ellipse cx="144" cy="132" rx="12" ry="7" fill="#ff8fab" opacity=".9"/>
+          <path d="M96 128 q8 10 16 0" fill="#ff7f9c" stroke="#5a3f44" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="150" y="128" width="11" height="40" rx="5.5" fill="#9b8a8e" stroke="#5a3f44" stroke-width="3.5" transform="rotate(-24 155 148)"/>
+          <circle cx="164" cy="122" r="15" fill="#8fd9c0" stroke="#5a3f44" stroke-width="4"/>
+          <path d="M155 118 h18 M155 125 h18" stroke="#5a3f44" stroke-width="2" opacity=".35"/>
+          <ellipse cx="150" cy="150" rx="12" ry="10" fill="#ffd0dc" stroke="#5a3f44" stroke-width="4"/>
+          <g fill="#ff6f91"><circle cx="190" cy="70" r="6"/><rect x="194" y="40" width="3.5" height="31" rx="1.7"/><path d="M196 40 q12 4 12 16 q-4 -8 -12 -8z"/></g>
+          <g fill="#ffc94a"><circle cx="24" cy="44" r="5"/><rect x="27" y="20" width="3" height="25" rx="1.5"/></g>
+        </svg>
+          <input type="file" id="picIn" accept="image/*" hidden></div>
+        <div>
+          <h1>My 2027</h1>
+          <p class="sub">不必等到一切都準備好，才允許自己快樂。</p>
+          <p class="say" id="say">今日都辛苦晒啦！</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b id="sWeek">0%</b><span>今星期完成</span></div>
+        <div><b id="sGoal">0/0</b><span>年度里程碑</span></div>
+        <div><b id="sYear">–</b><span id="sYearL">2027</span></div>
+      </div>
+    </div>
+    <p id="sync">資料只存喺呢部 iPhone</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="weekbar">
+        <h2 id="wTitle">今星期</h2>
+        <button class="nav" id="prev" aria-label="上一星期">‹</button>
+        <button class="nav" id="now">今星期</button>
+        <button class="nav" id="next" aria-label="下一星期">›</button>
+      </div>
+      <div id="grid"></div>
+      <p class="hint">撳格仔就剔，再撳一次就取消。數字係「做咗幾多次 / 每星期目標」。</p>
+    </div>
+    <div>
+      <h3>本週回顧</h3>
+      <div class="meter"><i id="wBar" style="width:0"></i></div>
+      <p class="hint" id="wMsg">每晚唔使塞滿 4 個鐘，留一半時間休息都算成功。</p>
+      <label class="t" for="good">今星期最開心嘅一件事</label>
+      <textarea id="good" placeholder="例如：星期六冇人搵我，瞓到自然醒"></textarea>
+      <label class="t" for="nextw">下星期想做或者想改變嘅</label>
+      <textarea id="nextw" placeholder="例如：星期二夜晚練歌 30 分鐘"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>2027 里程碑</h2>
+    <div class="meter" style="max-width:420px"><i id="gBar" style="width:0"></i></div>
+    <p class="hint">N3 係加分位，考唔到都唔緊要。</p>
+    <div class="goals" id="goals"></div>
+  </div>
+</section>
+
+<section class="band money">
+  <div class="wrap">
+    <h2>錢：先有安全網，再慢慢儲</h2>
+    <p class="hint">每個月尾入一次就得。</p>
+    <div class="totals">
+      <div class="wide"><span>現金儲蓄（目標 $100,000）</span><b id="tCash">$0</b><div class="meter"><i id="bCash" style="width:0"></i><span class="mk" id="mk"></span></div><span class="hint" id="pCash"></span>
+        <div class="inline"><label for="ft" class="hint">白線以下係緊急備用金，唔好郁：</label><input id="ft" type="number" inputmode="numeric" min="0" step="1000"></div></div>
+      <div><span>今年投資咗</span><b id="tInv">$0</b><span class="hint">VOO 等 ETF，長線持有</span></div>
+    </div>
+    <div class="months" id="months"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>放工之後嘅規則</h2>
+    <div class="rules">
+      <div><h3>電話先即刻處理</h3><p>真係急嘅嘢老細會打嚟，文字訊息唔使即刻覆。</p></div>
+      <div><h3>夜晚 9 點睇一次</h3><p>非急事聽朝返工先覆。睇完就放低部電話。</p></div>
+      <div><h3>星期六日靜音</h3><p>工作 app 通知較靜音。呢兩日係你最似自己嘅時間。</p></div>
+      <div><h3>焦慮係正常</h3><p>頭幾個星期會唔慣。記低有冇真係出事，通常都冇。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band soft"><div class="wrap">
+  <h2>備份</h2>
+  <p style="color:var(--ink);margin-top:6px">所有資料只存喺呢部 iPhone，冇上傳去任何地方。換機、唔見咗部機，或者刪咗主畫面個 icon，資料都會冇，所以每個月尾記得匯出一份，存去「檔案」app。</p>
+  <div class="btns"><button class="btn solid" id="exp">匯出備份</button><button class="btn" id="impBtn">匯入備份</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
+  <div id="impAsk" hidden><p>匯入會用備份取代而家所有資料。</p><div class="btns"><button class="btn solid" id="impYes">確定取代</button><button class="btn" id="impNo">取消</button></div></div>
+  <p class="hint" id="bmsg"></p>
+</div></footer>
+
+<script>
+{
+const H=[{k:'ex',n:'負重 gym（中午）',t:2},{k:'cardio',n:'帶氧（早上或夜晚）',t:2},{k:'sing',n:'練歌',t:2},{k:'side',n:'副業',t:1},{k:'jp',n:'日文',t:1},{k:'sleep',n:'瞓夠 7 個鐘',t:5},{k:'calm',n:'放工唔即刻覆非急事',t:5}];
+const G=[
+ {k:'car',m:2,n:'考到車牌',a:'學車'},
+ {k:'rule',m:2,n:'開始用放工訊息規則',a:'健康'},
+ {k:'lesson',m:3,n:'開始上唱歌堂',a:'唱歌'},
+ {k:'gym',m:3,n:'固定中午負重 2 次＋帶氧 2 次',a:'健康'},
+ {k:'fund',m:6,n:'緊急備用金達標',a:'錢'},
+ {k:'demo',m:6,n:'錄第一首 demo（自己聽）',a:'唱歌'},
+ {k:'n4',m:7,n:'考 N4',a:'日文'},
+ {k:'ads',m:9,n:'網站申請廣告',a:'副業'},
+ {k:'upload',m:12,n:'上載第一首翻唱',a:'唱歌'},
+ {k:'cash',m:12,n:'現金存款 $100,000',a:'錢'},
+ {k:'income',m:12,n:'副業賺到第一筆收入',a:'副業'},
+ {k:'n3',m:12,n:'N3（加分）',a:'日文'}];
+const DAYS=['一','二','三','四','五','六','日'];
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const clone=o=>JSON.parse(JSON.stringify(o||{}));
+const today=new Date();
+let wk=monday(today),docs={},ready=false,local=false,col=null;
+const q={};
+const wid=()=>'w-'+ymd(wk);
+const mid=m=>'m-2027-'+pad(m);
+const status=t=>{$('#sync').textContent=t};
+
+function build(){
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(wk);d.setDate(d.getDate()+i);return d});
+  const tk=ymd(today),e=days[6];
+  $('#wTitle').textContent=(wk.getMonth()+1)+'月'+wk.getDate()+'日 至 '+(e.getMonth()+1)+'月'+e.getDate()+'日';
+  $('#now').disabled=ymd(wk)===ymd(monday(today));
+  const hd='<div class="row hd"><div class="lab"></div>'+days.map((d,i)=>'<div class="d'+(ymd(d)===tk?' today':'')+'">'+DAYS[i]+'<br>'+d.getDate()+'</div>').join('')+'</div>';
+  $('#grid').innerHTML=hd+H.map(h=>'<div class="row"><div class="lab"><span>'+h.n+'</span><small id="n-'+h.k+'"></small></div>'+
+    days.map((d,i)=>'<button class="c'+(ymd(d)===tk?' today':'')+'" data-h="'+h.k+'" data-i="'+i+'" aria-pressed="false" aria-label="'+h.n+' 星期'+DAYS[i]+'"></button>').join('')+'</div>').join('');
+  paint();
+}
+
+function paint(){
+  const w=docs[wid()]||{},h=w.h||{};
+  let got=0,tot=0;
+  H.forEach(x=>{const a=h[x.k]||[],n=a.filter(Boolean).length;got+=Math.min(n,x.t);tot+=x.t;
+    const el=$('#n-'+x.k);if(el){el.textContent=n+'/'+x.t;el.className=n>=x.t?'ok':''}});
+  document.querySelectorAll('.c').forEach(b=>b.setAttribute('aria-pressed',!!(h[b.dataset.h]||[])[+b.dataset.i]));
+  const p=Math.round(got/tot*100);
+  $('#sWeek').textContent=p+'%';$('#wBar').style.width=p+'%';
+  $('#say').textContent=(p>=80?'今個星期好勁呀！記得休息♪':p>=40?'慢慢嚟，你做緊㗎喇！':'今日都辛苦晒啦！');
+  $('#wMsg').textContent=p>=80?'好叻！記得都要休息。':p>=40?'做緊，唔使完美。':'每晚唔使塞滿 4 個鐘，留一半時間休息都算成功。';
+  for(const id of ['good','nextw']){const el=$('#'+id);if(document.activeElement!==el)el.value=w[id]||''}
+  const done=(docs.goals||{}).done||{};let gd=0;
+  G.forEach(g=>{const c=$('#g-'+g.k);if(c){c.checked=!!done[g.k];c.closest('.g').classList.toggle('done',c.checked)}if(done[g.k])gd++});
+  $('#sGoal').textContent=gd+'/'+G.length;$('#gBar').style.width=(gd/G.length*100)+'%';
+  let c=0,v=0;
+  for(let m=1;m<=12;m++){const d=docs[mid(m)]||{},cm=cashOf(d);c+=cm;v+=+d.invest||0;
+    const ce=$('#m'+m+'cash'),ie=$('#m'+m+'invest');
+    if(ce&&document.activeElement!==ce)ce.value=cm||'';
+    if(ie&&document.activeElement!==ie)ie.value=d.invest||''}
+  const ft=+((docs.settings||{}).fundTarget)||30000,ftEl=$('#ft');
+  if(document.activeElement!==ftEl)ftEl.value=ft;
+  $('#tCash').textContent=money(c);$('#bCash').style.width=Math.min(100,c/1000)+'%';
+  $('#mk').style.left='calc('+Math.min(100,ft/1000)+'% - 1px)';
+  $('#pCash').textContent=c<ft?'頭 '+money(ft)+' 係緊急備用金（大約 3 個月生活費），仲差 '+money(ft-c)+'。':
+    c<100000?'備用金已經夠，再儲 '+money(100000-c)+' 就到 $100,000。':'到咗 $100,000！好叻。';
+  $('#tInv').textContent=money(v);
+}
+
+function save(id,d){
+  docs[id]=d;paint();
+  const s=q[id]||(q[id]={});clearTimeout(s.t);s.t=0;
+  if(local){try{localStorage.setItem('p2027',JSON.stringify(docs))}catch(e){}return}
+  s.next=d;if(!s.busy)flush(id);
+}
+function later(id){const s=q[id]||(q[id]={});clearTimeout(s.t);s.t=setTimeout(()=>{s.t=0;save(id,docs[id])},700)}
+async function flush(id){
+  const s=q[id];s.busy=true;
+  while(s.next){const d=s.next;s.next=null;
+    try{await col.doc(id).set(d)}catch(e){status(e&&e.code==='quota_exceeded'?'儲存空間已滿，未能儲存。':'未能儲存，請檢查網絡再試。')}}
+  s.busy=false;
+}
+const wait=()=>{if(!ready)status('仲載入緊你嘅資料，請等等…');return !ready};
+
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('.c');if(!b||wait())return;
+  const w=clone(docs[wid()]);w.h=w.h||{};
+  const a=(w.h[b.dataset.h]||[0,0,0,0,0,0,0]).slice(),i=+b.dataset.i;
+  a[i]=a[i]?0:1;w.h[b.dataset.h]=a;save(wid(),w);
+});
+for(const id of ['good','nextw'])$('#'+id).addEventListener('input',e=>{
+  if(wait())return;const k=wid(),w=clone(docs[k]);w[id]=e.target.value;docs[k]=w;later(k);
+});
+$('#prev').addEventListener('click',()=>{wk.setDate(wk.getDate()-7);build()});
+$('#next').addEventListener('click',()=>{wk.setDate(wk.getDate()+7);build()});
+$('#now').addEventListener('click',()=>{wk=monday(today);build()});
+
+$('#goals').innerHTML=G.map(g=>'<label class="g"><input type="checkbox" id="g-'+g.k+'"><span class="m">'+g.m+'月</span><span class="n">'+g.n+'</span><span class="a">'+g.a+'</span></label>').join('');
+$('#goals').addEventListener('change',e=>{
+  if(wait()){paint();return}
+  const g=clone(docs.goals);g.done=g.done||{};const k=e.target.id.slice(2);
+  if(e.target.checked)g.done[k]=ymd(new Date());else delete g.done[k];save('goals',g);
+});
+
+const nowM=today.getFullYear()===2027?today.getMonth()+1:0;
+const cashOf=d=>d.cash!=null?+d.cash||0:(+d.fund||0)+(+d.save||0);
+const mrow=m=>'<div class="mrow'+(m===nowM?' now':'')+'"><span>'+m+'月</span>'+['cash','invest'].map(k=>'<input id="m'+m+k+'" data-m="'+m+'" data-k="'+k+'" type="number" inputmode="numeric" min="0" step="500" aria-label="'+m+'月 '+({cash:'現金儲蓄',invest:'投資'})[k]+'">').join('')+'</div>';
+const hdr='<div class="mrow hd"><span></span><span>現金儲蓄</span><span>投資</span></div>';
+$('#months').innerHTML='<div>'+hdr+[1,2,3,4,5,6].map(mrow).join('')+'</div><div>'+hdr+[7,8,9,10,11,12].map(mrow).join('')+'</div>';
+$('#months').addEventListener('input',e=>{
+  const el=e.target;if(!el.dataset.m||wait())return;
+  const id=mid(+el.dataset.m),d=clone(docs[id]);if(el.dataset.k==='cash'){delete d.fund;delete d.save}d[el.dataset.k]=Math.max(0,+el.value||0);docs[id]=d;later(id);
+});
+$('#ft').addEventListener('input',e=>{if(wait())return;const d=clone(docs.settings);d.fundTarget=Math.max(0,+e.target.value||0);docs.settings=d;later('settings')});
+
+const y0=new Date(2027,0,1),y1=new Date(2028,0,1);
+if(today<y0){$('#sYear').textContent=Math.ceil((y0-today)/864e5)+' 日';$('#sYearL').textContent='就到 2027'}
+else if(today<y1){$('#sYear').textContent=Math.floor((today-y0)/(y1-y0)*100)+'%';$('#sYearL').textContent='2027 已經過咗'}
+else{$('#sYear').textContent='完';$('#sYearL').textContent='2027 已經過去'}
+
+local=true;ready=true;
+try{docs=JSON.parse(localStorage.getItem('p2027')||'{}')}catch(e){docs={}}
+const bmsg=t=>{$('#bmsg').textContent=t};
+const lastB=()=>{try{return localStorage.getItem('p2027-backup')||''}catch(e){return ''}};
+bmsg(lastB()?'上次匯出：'+lastB():'未曾匯出過備份。');
+$('#exp').addEventListener('click',async()=>{
+  const name='我的2027備份-'+ymd(new Date())+'.json';
+  const blob=new Blob([JSON.stringify({app:'my2027',v:1,at:new Date().toISOString(),docs})],{type:'application/json'});
+  const mark=()=>{try{localStorage.setItem('p2027-backup',ymd(new Date()))}catch(e){}bmsg('上次匯出：'+lastB())};
+  try{const f=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});mark();return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);mark();
+});
+let pending=null;
+$('#impBtn').addEventListener('click',()=>$('#imp').click());
+$('#imp').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const o=JSON.parse(await f.text());if(!o||o.app!=='my2027'||typeof o.docs!=='object')throw 0;
+    pending=o.docs;$('#impAsk').hidden=false;bmsg('備份日期：'+String(o.at||'').slice(0,10));}
+  catch(err){bmsg('呢個檔唔係「我的 2027」嘅備份。')}
+});
+$('#impNo').addEventListener('click',()=>{pending=null;$('#impAsk').hidden=true;bmsg('已取消匯入。')});
+$('#impYes').addEventListener('click',()=>{
+  if(!pending)return;docs=pending;pending=null;$('#impAsk').hidden=true;
+  try{localStorage.setItem('p2027',JSON.stringify(docs));bmsg('已匯入備份。')}catch(e){bmsg('匯入失敗：手機儲存空間可能唔夠。')}
+  paint();
+});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone)status('提示：喺 Safari 撳「分享」→「加入主畫面」，資料先會穩陣保存。');
+let defPic='';
+const picShow=()=>{let u='';try{u=localStorage.getItem('p2027-pic')||''}catch(e){}
+  const mine=u.startsWith('data:image/'),src=mine?u:defPic;
+  $('#picImg').hidden=!src;$('#picSvg').style.display=src?'none':'';if(src)$('#picImg').src=src};
+picShow();
+{const t=new Image();t.onload=()=>{defPic='character.png';picShow()};t.src='character.png';}
+{let lp=0;const pic=document.querySelector('.pic');
+  pic.addEventListener('pointerdown',()=>{clearTimeout(lp);lp=setTimeout(()=>$('#picIn').click(),900)});
+  for(const ev of ['pointerup','pointerleave','pointercancel'])pic.addEventListener(ev,()=>clearTimeout(lp));
+  pic.addEventListener('contextmenu',e=>e.preventDefault());}
+$('#picIn').addEventListener('change',e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const im=new Image(),url=URL.createObjectURL(f);
+  im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url);
+    try{localStorage.setItem('p2027-pic',cv.toDataURL('image/png'));picShow()}catch(err){bmsg('張圖太大，存唔到，試下細啲嘅圖。')}};
+  im.onerror=()=>{URL.revokeObjectURL(url);bmsg('開唔到呢張圖。')};
+  im.src=url;
+});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+build();
+}
+</script>
+</body>
+</html>
