@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ef5a3c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png" id="touchIcon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <title>My 2027</title>
@@ -327,6 +327,7 @@ else if(today<y1){$('#sYear').textContent=Math.floor((today-y0)/(y1-y0)*100)+'%'
 else{$('#sYear').textContent='完';$('#sYearL').textContent='2027 已經過去'}
 
 local=true;ready=true;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 try{docs=JSON.parse(localStorage.getItem('p2027')||'{}')}catch(e){docs={}}
 const bmsg=t=>{$('#bmsg').textContent=t};
 const lastB=()=>{try{return localStorage.getItem('p2027-backup')||''}catch(e){return ''}};
@@ -355,9 +356,9 @@ $('#impYes').addEventListener('click',()=>{
   try{localStorage.setItem('p2027',JSON.stringify(docs));bmsg('已匯入備份。')}catch(e){bmsg('匯入失敗：手機儲存空間可能唔夠。')}
   paint();
 });
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!standalone)status('提示：喺 Safari 撳「分享」→「加入主畫面」，資料先會穩陣保存。');
 let defPic='';
+{let ic='';try{ic=localStorage.getItem('p2027-icon')||''}catch(e){}if(ic.startsWith('data:image/'))$('#touchIcon').href=ic;}
 const picShow=()=>{let u='';try{u=localStorage.getItem('p2027-pic')||''}catch(e){}
   const mine=u.startsWith('data:image/'),src=mine?u:defPic;
   $('#picImg').hidden=!src;$('#picSvg').style.display=src?'none':'';if(src)$('#picImg').src=src};
@@ -373,7 +374,13 @@ $('#picIn').addEventListener('change',e=>{
   im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),cv=document.createElement('canvas');
     cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
     URL.revokeObjectURL(url);
-    try{localStorage.setItem('p2027-pic',cv.toDataURL('image/png'));picShow()}catch(err){bmsg('張圖太大，存唔到，試下細啲嘅圖。')}};
+    const ic=document.createElement('canvas');ic.width=ic.height=180;const g=ic.getContext('2d');
+    g.fillStyle='#ffe5e5';g.fillRect(0,0,180,180);
+    const z=Math.min(150/im.width,150/im.height),iw=im.width*z,ih=im.height*z;g.drawImage(im,(180-iw)/2,(180-ih)/2,iw,ih);
+    try{localStorage.setItem('p2027-pic',cv.toDataURL('image/png'));localStorage.setItem('p2027-icon',ic.toDataURL('image/png'));
+      $('#touchIcon').href=ic.toDataURL('image/png');picShow();
+      bmsg(standalone?'已換角色圖。':'已換角色圖。而家撳「分享」→「加入主畫面」，icon 就會用呢張圖。')}
+    catch(err){bmsg('張圖太大，存唔到，試下細啲嘅圖。')}};
   im.onerror=()=>{URL.revokeObjectURL(url);bmsg('開唔到呢張圖。')};
   im.src=url;
 });
