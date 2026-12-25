@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <title>My 2027</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1e1a21);--ink:light-dark(#4a3438,#f6ecee);--mute:light-dark(#9a8588,#b7a6aa);--line:light-dark(#f3dfe3,#3a3038);--coral:light-dark(#ff6f91,#ff86a3);--head:light-dark(#ffe5e5,#4a2a35);--sun:#ffd25e;--soft:light-dark(#fff0f3,#271f27);--mint:light-dark(#d8f3e8,#1c2d29);--card:light-dark(#fff,#2a2430)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1e1a21);--ink:light-dark(#4a3438,#f6ecee);--mute:light-dark(#9a8588,#b7a6aa);--line:light-dark(#f3dfe3,#3a3038);--coral:light-dark(#ff6f91,#ff86a3);--head:light-dark(#ffe5e5,#4a2a35);--sun:#ffd25e;--soft:light-dark(#fff0f3,#271f27);--mint:light-dark(#d8f3e8,#1c2d29);--card:light-dark(#fff,#2a2430);--lav:light-dark(#efeaff,#241f33);--purple:light-dark(#8a6cf0,#ad97ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -98,6 +98,24 @@ textarea{width:100%;min-height:92px;font:16px/1.5 inherit;font-family:inherit;co
 .months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin-top:18px}
 .rules div{background:var(--soft);border-radius:22px;padding:16px 18px}
+.sleep{background:var(--lav)}
+.sleep .stats{margin-top:18px}
+.sform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px 16px;margin-top:22px;align-items:end}
+.sform label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.sform input,.sform select{width:100%;height:44px;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:0 10px;-webkit-appearance:none;appearance:none}
+.sform .note,.sform .egrp{grid-column:1/-1}
+.sform .egrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;border:0;margin:0;padding:0}
+.sform legend{font-weight:900;font-size:15px;padding:0;margin-bottom:6px}
+.sform .btns{grid-column:1/-1;margin:0}
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px 24px;margin-top:22px}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;background:var(--card);border:0;border-radius:18px;padding:10px 14px;text-align:left;width:100%}
+.srow .t{color:var(--mute);font-size:14px}
+.srow b{font-weight:900}
+.srow b.ok{color:var(--purple)}
+.srow .meter{grid-column:1/-1;position:relative;margin:4px 0 2px}
+.srow .meter i{background:var(--purple)}
+.srow .mk{background:var(--ink);opacity:.35;width:2px}
+.srow .x{grid-column:1/-1;font-size:13px;color:var(--mute)}
 footer{color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.meter i{transition:width .3s}}
 </style>
@@ -163,6 +181,40 @@ footer{color:var(--mute);font-size:14px}
       <label class="t" for="nextw">下星期想做或者想改變嘅</label>
       <textarea id="nextw" placeholder="例如：星期二夜晚練歌 30 分鐘"></textarea>
     </div>
+  </div>
+</section>
+
+<section class="band sleep">
+  <div class="wrap">
+    <h2>睡眠記錄</h2>
+    <p class="hint">每朝起身記低琴晚幾點瞓著、幾點起床，睡眠時數會自動計。精神分數可以夜晚瞓之前先補返。</p>
+    <div class="stats">
+      <div><b id="s7">–</b><span>最近 7 日平均（小時）</span></div>
+      <div><b id="sAll">–</b><span>全部平均</span></div>
+      <div><b id="sMax">–</b><span>最長</span></div>
+      <div><b id="sMin">–</b><span>最短</span></div>
+      <div><b id="sE">–</b><span>最近 7 日平均精神（/10）</span></div>
+      <div><b id="sN">0</b><span>已記錄日數</span></div>
+    </div>
+    <form class="sform" id="sForm">
+      <label>起身嗰日<input type="date" id="sDate" required></label>
+      <label>入睡時間<input type="time" id="sBed" required></label>
+      <label>起床時間<input type="time" id="sWake" required></label>
+      <label>自然醒／鬧鐘<select id="sHow"><option value="">（唔揀）</option><option>自然醒</option><option>鬧鐘</option></select></label>
+      <label>醒後想繼續瞓<select id="sMore2"><option value="">（唔揀）</option><option>是</option><option>否</option></select></label>
+      <label>午睡（分鐘）<input type="number" id="sNap" inputmode="numeric" min="0" max="600" step="5" placeholder="冇就留空"></label>
+      <fieldset class="egrp"><legend>精神（1 至 10 分）</legend>
+        <label>早上<select id="sEm"></select></label>
+        <label>下午<select id="sEa"></select></label>
+        <label>晚上<select id="sEv"></select></label>
+      </fieldset>
+      <label class="note">備註<input type="text" id="sNote" placeholder="例如：瞓前飲咗咖啡、半夜醒咗"></label>
+      <div class="btns"><button class="btn solid" id="sSave" type="submit">記低</button><button class="btn" id="sDel" type="button" hidden>刪除呢日</button></div>
+    </form>
+    <p class="hint" id="sMsg"></p>
+    <div class="slist" id="sList"></div>
+    <div class="btns"><button class="btn" id="sMore" type="button" hidden></button><button class="btn solid" id="sExp" type="button">匯出睡眠記錄（CSV）</button></div>
+    <p class="hint">匯出嘅檔案可以用 Numbers、Excel 或者 Google Sheets 打開，每日一行，睡眠時數已經計好，想點統計都得。</p>
   </div>
 </section>
 
@@ -275,7 +327,94 @@ function paint(){
   $('#pCash').textContent=c<ft?'頭 '+money(ft)+' 係緊急備用金（大約 3 個月生活費），仲差 '+money(ft-c)+'。':
     c<100000?'備用金已經夠，再儲 '+money(100000-c)+' 就到 $100,000。':'到咗 $100,000！好叻。';
   $('#tInv').textContent=money(v);
+  paintSleep();
 }
+
+// ---- 睡眠記錄 ----
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const slp=()=>((docs.sleep||{}).e)||{};
+const mins=s=>{const[a,b]=String(s).split(':');return (+a||0)*60+(+b||0)};
+const hrsOf=r=>((mins(r.wake)-mins(r.bed)+1440)%1440)/60;
+const h1=h=>(Math.round(h*10)/10).toFixed(1);
+let sAll=false,sDelAsk=false;
+function paintSleep(){
+  const e=slp(),keys=Object.keys(e).filter(k=>e[k]&&e[k].bed&&e[k].wake).sort().reverse();
+  const hs=keys.map(k=>hrsOf(e[k]));
+  const d7=new Date(today);d7.setDate(d7.getDate()-6);const c7=ymd(d7);
+  const r7=keys.filter(k=>k>=c7&&k<=ymd(today)).map(k=>hrsOf(e[k]));
+  const avg=a=>a.length?h1(a.reduce((x,y)=>x+y,0)/a.length):'–';
+  $('#s7').textContent=avg(r7);$('#sAll').textContent=avg(hs);
+  $('#sMax').textContent=hs.length?h1(Math.max(...hs)):'–';
+  $('#sMin').textContent=hs.length?h1(Math.min(...hs)):'–';
+  const ev=keys.filter(k=>k>=c7&&k<=ymd(today)).flatMap(k=>EK.map(x=>+e[k][x]).filter(Boolean));
+  $('#sE').textContent=avg(ev);
+  $('#sN').textContent=keys.length;
+  const show=sAll?keys:keys.slice(0,14);
+  $('#sList').innerHTML=show.map(k=>{const r=e[k],h=hrsOf(r),[,m,d]=k.split('-');
+    return '<button type="button" class="srow" data-d="'+k+'"><span>'+(+m)+'月'+(+d)+'日</span><span class="t">'+esc(r.bed)+' → '+esc(r.wake)+'</span><b class="'+(h>=7?'ok':'')+'">'+h1(h)+' 小時</b>'+
+      '<span class="meter"><i style="width:'+Math.min(100,h*10)+'%"></i><span class="mk" style="left:70%"></span></span>'+
+      sDetail(r)+'</button>'}).join('')||'<p class="hint">未有記錄。今朝起身就記第一筆啦！</p>';
+  const mb=$('#sMore');mb.hidden=keys.length<=14;mb.textContent=sAll?'只顯示最近 14 日':'顯示全部（'+keys.length+' 日）';
+}
+const EK=['em','ea','ev'];
+for(const [id,k] of [['sEm','em'],['sEa','ea'],['sEv','ev']])$('#'+id).innerHTML='<option value="">–</option>'+[...Array(10)].map((_,i)=>'<option>'+(i+1)+'</option>').join('');
+function sDetail(r){
+  const a=[];if(r.how)a.push(r.how);if(r.more==='是')a.push('醒後想繼續瞓');else if(r.more==='否')a.push('醒後唔想再瞓');
+  if(+r.nap)a.push('午睡 '+(+r.nap)+' 分鐘');if(r.q)a.push('瞓得'+r.q);
+  if(EK.some(x=>r[x]))a.push('精神 早'+(r.em||'–')+' 午'+(r.ea||'–')+' 晚'+(r.ev||'–'));
+  return (a.length?'<span class="x">'+esc(a.join(' · '))+'</span>':'')+(r.note?'<span class="x">'+esc(r.note)+'</span>':'');
+}
+function sFill(date){
+  const e=slp(),r=e[date],last=Object.keys(e).sort().pop();
+  $('#sDate').value=date;
+  $('#sBed').value=r?r.bed:(last?e[last].bed:'23:30');
+  $('#sWake').value=r?r.wake:(last?e[last].wake:'07:30');
+  $('#sHow').value=r?(r.how||''):'';$('#sMore2').value=r?(r.more||''):'';$('#sNap').value=r&&+r.nap?+r.nap:'';
+  $('#sEm').value=r?(r.em||''):'';$('#sEa').value=r?(r.ea||''):'';$('#sEv').value=r?(r.ev||''):'';
+  $('#sNote').value=r?(r.note||''):'';
+  $('#sSave').textContent=r?'更新':'記低';$('#sDel').hidden=!r;
+  sDelAsk=false;$('#sDel').textContent='刪除呢日';
+}
+$('#sDate').addEventListener('change',e=>{if(e.target.value)sFill(e.target.value)});
+$('#sForm').addEventListener('submit',e=>{
+  e.preventDefault();if(wait())return;
+  const date=$('#sDate').value,bed=$('#sBed').value,wake=$('#sWake').value;
+  if(!date||!bed||!wake){$('#sMsg').textContent='請填晒日期、入睡時間同起床時間。';return}
+  const d=clone(docs.sleep);d.e=d.e||{};
+  const old=d.e[date]||{},nap=Math.max(0,Math.round(+$('#sNap').value||0));
+  d.e[date]={bed,wake,how:$('#sHow').value,more:$('#sMore2').value,nap:nap||'',em:$('#sEm').value,ea:$('#sEa').value,ev:$('#sEv').value,note:$('#sNote').value.trim()};
+  if(old.q)d.e[date].q=old.q;
+  save('sleep',d);sFill(date);
+  $('#sMsg').textContent='已記低：'+h1(hrsOf(d.e[date]))+' 小時。';
+});
+$('#sDel').addEventListener('click',()=>{
+  if(wait())return;
+  if(!sDelAsk){sDelAsk=true;$('#sDel').textContent='再撳一次確定刪除';return}
+  const date=$('#sDate').value,d=clone(docs.sleep);d.e=d.e||{};delete d.e[date];
+  save('sleep',d);sFill(date);$('#sMsg').textContent='已刪除 '+date+' 嘅記錄。';
+});
+$('#sList').addEventListener('click',e=>{
+  const b=e.target.closest('.srow');if(!b)return;
+  sFill(b.dataset.d);$('#sMsg').textContent='而家改緊 '+b.dataset.d+' 嘅記錄。';
+  $('#sForm').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#sMore').addEventListener('click',()=>{sAll=!sAll;paintSleep()});
+$('#sExp').addEventListener('click',async()=>{
+  const e=slp(),keys=Object.keys(e).filter(k=>e[k]&&e[k].bed&&e[k].wake).sort();
+  if(!keys.length){$('#sMsg').textContent='未有記錄可以匯出。';return}
+  const cell=v=>{v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const num=v=>v===''||v==null?'':+v;
+  const head=['日期','星期','入睡時間','起床時間','睡眠時數（小時）','自然醒／鬧鐘','醒後想繼續瞓','午睡（分鐘）','早上精神','下午精神','晚上精神','平均精神','備註'];
+  const rows=keys.map(k=>{const r=e[k],es=EK.map(x=>+r[x]).filter(Boolean),[y,m,d]=k.split('-').map(Number);
+    return [k,'星期'+DAYS[(new Date(y,m-1,d).getDay()+6)%7],r.bed,r.wake,h1(hrsOf(r)),r.how||'',r.more||'',num(r.nap),num(r.em),num(r.ea),num(r.ev),es.length?h1(es.reduce((a,b)=>a+b,0)/es.length):'',r.note||'']});
+  const csv='\ufeff'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n');
+  const name='睡眠記錄-'+ymd(new Date())+'.csv',blob=new Blob([csv],{type:'text/csv'});
+  try{const f=new File([blob],name,{type:'text/csv'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});$('#sMsg').textContent='已匯出 '+keys.length+' 日記錄。';return}}
+  catch(err){if(err&&err.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);$('#sMsg').textContent='已匯出 '+keys.length+' 日記錄。';
+});
 
 function save(id,d){
   docs[id]=d;paint();
@@ -356,7 +495,7 @@ $('#impNo').addEventListener('click',()=>{pending=null;$('#impAsk').hidden=true;
 $('#impYes').addEventListener('click',()=>{
   if(!pending)return;docs=pending;pending=null;$('#impAsk').hidden=true;
   try{localStorage.setItem('p2027',JSON.stringify(docs));bmsg('已匯入備份。')}catch(e){bmsg('匯入失敗：手機儲存空間可能唔夠。')}
-  paint();
+  paint();sFill(ymd(today));
 });
 if(!standalone)status('提示：喺 Safari 撳「分享」→「加入主畫面」，資料先會穩陣保存。');
 let defPic='';
@@ -389,6 +528,7 @@ $('#picIn').addEventListener('change',e=>{
 });
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+sFill(ymd(today));
 build();
 }
 </script>
